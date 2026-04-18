@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helping Foster Kids | Giving Every Child a Chance</title>
+  <meta name="description" content="Helping Foster Kids is a 501(c)(3) nonprofit dedicated to supporting foster children with the resources, love, and stability they deserve." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1B4F8A;
+      --blue-dark:  #133a6b;
+      --blue-light: #2a6db5;
+      --orange:     #E8640C;
+      --orange-dark:#c4510a;
+      --gold:       #f5a623;
+      --light:      #F7F9FC;
+      --white:      #ffffff;
+      --gray:       #6b7280;
+      --text:       #1a202c;
+      --border:     #e2e8f0;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── UTILITY ─────────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-white  { background: #fff; color: var(--blue); }
+    .btn-outline{ background: transparent; color: #fff; border: 2px solid #fff; }
+    .btn-outline:hover { background: #fff; color: var(--blue); }
+    .btn-blue   { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-green  { background: #0e7a68; color: #fff; }
+    .btn-green:hover { background: #0a5c4e; }
+    .btn-purple { background: #6b3fa0; color: #fff; }
+    .btn-purple:hover { background: #542f80; }
+    .section-tag {
+      display: inline-block;
+      background: #e8f0fb;
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 580px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,.08);
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+      background: var(--blue);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .nav-logo-text { font-weight: 700; font-size: 1.05rem; color: var(--text); line-height: 1.2; }
+    .nav-logo-text span { color: var(--orange); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .nav-donate { padding: 10px 24px; font-size: .9rem; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); display: block; transition: .3s; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d2d52 0%, #1B4F8A 50%, #1e6091 100%);
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .15;
+    }
+    .hero-blob-1 { width: 500px; height: 500px; background: var(--orange); top: -100px; right: -100px; }
+    .hero-blob-2 { width: 400px; height: 400px; background: var(--gold); bottom: -100px; left: -80px; }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding-top: 60px;
+      padding-bottom: 80px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 50px; }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.2);
+    }
+    .hero-stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--gold); }
+    .hero-stat-label { font-size: .78rem; color: rgba(255,255,255,.7); margin-top: 4px; }
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 24px;
+      color: #fff;
+    }
+    .hero-card-icon { font-size: 2rem; margin-bottom: 10px; }
+    .hero-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .hero-card p { font-size: .88rem; color: rgba(255,255,255,.75); }
+    .hero-card-row { display: flex; gap: 16px; }
+    .hero-card-row .hero-card { flex: 1; }
+    .urgent-banner {
+      background: var(--orange);
+      color: #fff;
+      text-align: center;
+      padding: 12px 24px;
+      font-size: .9rem;
+      font-weight: 500;
+    }
+    .urgent-banner strong { font-weight: 700; }
+
+    /* ── TRUST BAR ───────────────────────────────── */
+    .trust-bar {
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .trust-bar .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+    .trust-item .icon { font-size: 1.3rem; }
+
+    /* ── IMPACT STATS ────────────────────────────── */
+    .impact-stats {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 50px;
+    }
+    .stat-card {
+      background: var(--white);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .stat-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--orange); }
+    .stat-label { font-size: .88rem; color: var(--gray); margin-top: 8px; font-weight: 500; }
+
+    /* ── HOW YOUR GIFT HELPS ─────────────────────── */
+    .gift-section {
+      padding: 80px 0;
+      background: var(--light);
+    }
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .gift-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 2px solid transparent;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .gift-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+    .gift-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+    .gift-card:hover::before { transform: scaleX(1); }
+    .gift-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .gift-tag {
+      display: inline-block;
+      background: #fff3e0;
+      color: var(--orange);
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .gift-icon { font-size: 2rem; margin-bottom: 14px; }
+    .gift-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .gift-card p { font-size: .9rem; color: var(--gray); line-height: 1.6; }
+    .gift-cta { text-align: center; margin-top: 40px; }
+
+    /* ── WHAT WE DO ──────────────────────────────── */
+    .programs {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .programs .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .programs-list { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
+    .program-item {
+      display: flex;
+      gap: 18px;
+      padding: 20px;
+      border-radius: 16px;
+      transition: background .2s;
+    }
+    .program-item:hover { background: var(--light); }
+    .program-icon-wrap {
+      width: 52px; height: 52px;
+      background: #e8f0fb;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .program-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .program-item p  { font-size: .88rem; color: var(--gray); }
+    .programs-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .prog-img-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      aspect-ratio: 1;
+    }
+    .prog-img-card:first-child { grid-column: 1 / 3; aspect-ratio: 2/1; font-size: 6rem; }
+    .prog-img-card-1 { background: linear-gradient(135deg, #1B4F8A, #2a6db5); }
+    .prog-img-card-2 { background: linear-gradient(135deg, #E8640C, #f5a623); }
+    .prog-img-card-3 { background: linear-gradient(135deg, #0e7a68, #16a085); }
+
+    /* ── TESTIMONIALS ────────────────────────────── */
+    .testimonials {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #0d2d52, #1B4F8A);
+    }
+    .testimonials .section-title { color: #fff; }
+    .testimonials .section-sub   { color: rgba(255,255,255,.75); }
+    .testimonials .section-tag   { background: rgba(255,255,255,.15); color: #fff; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 20px;
+      padding: 32px;
+      color: #fff;
+    }
+    .testimonial-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-card blockquote {
+      font-size: .95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.88);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 600; font-size: .9rem; }
+    .author-role { font-size: .78rem; color: rgba(255,255,255,.6); margin-top: 2px; }
+
+    /* ── WAYS TO HELP ────────────────────────────── */
+    .ways {
+      padding: 80px 0;
+      background: var(--light);
+    }
+    .ways-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .way-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .way-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+    .way-card:first-child { border-top: 4px solid var(--orange); }
+    .way-card:nth-child(2) { border-top: 4px solid var(--blue); }
+    .way-card:nth-child(3) { border-top: 4px solid var(--gold); }
+    .way-icon { font-size: 3rem; margin-bottom: 20px; }
+    .way-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .way-card p  { font-size: .9rem; color: var(--gray); margin-bottom: 28px; line-height: 1.65; }
+
+    /* ── DONATE FORM ─────────────────────────────── */
+    .donate-section {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .donate-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 20px;
+    }
+    .donate-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 18px;
+    }
+    .donate-info p { color: var(--gray); margin-bottom: 28px; font-size: .95rem; }
+    .impact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .impact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .92rem;
+    }
+    .impact-list .check {
+      width: 22px; height: 22px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem;
+      color: #2e7d32;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .donate-form-box {
+      background: var(--light);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid var(--border);
+    }
+    .form-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; }
+    .freq-tabs {
+      display: flex;
+      background: var(--white);
+      border-radius: 50px;
+      padding: 4px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .freq-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 50px;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      color: var(--gray);
+      border: none;
+      background: transparent;
+    }
+    .freq-tab.active { background: var(--blue); color: #fff; }
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .amount-btn {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .amount-btn:hover { border-color: var(--blue); }
+    .amount-btn.active { border-color: var(--blue); background: #e8f0fb; }
+    .amount-btn .amt { font-size: 1.1rem; font-weight: 700; color: var(--blue); }
+    .amount-btn .label { font-size: .68rem; color: var(--gray); margin-top: 2px; }
+    .custom-amount {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: var(--white);
+    }
+    .custom-amount span {
+      padding: 12px 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gray);
+      background: var(--light);
+      border-right: 1px solid var(--border);
+    }
+    .custom-amount input {
+      flex: 1;
+      border: none;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      background: transparent;
+    }
+    .donor-fields { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: .9rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+      background: var(--white);
+    }
+    .field input:focus { border-color: var(--blue); }
+    .field input::placeholder { color: #b0b8c4; }
+    .donate-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .donate-submit:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .secure-note {
+      text-align: center;
+      font-size: .75rem;
+      color: var(--gray);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ── NEWSLETTER ──────────────────────────────── */
+    .newsletter {
+      padding: 70px 0;
+      background: var(--blue);
+    }
+    .newsletter-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .newsletter-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .newsletter-text p { color: rgba(255,255,255,.75); font-size: .95rem; }
+    .newsletter-form { display: flex; gap: 12px; flex-wrap: wrap; }
+    .newsletter-form input {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      min-width: 260px;
+      background: rgba(255,255,255,.15);
+      color: #fff;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,.6); }
+    .newsletter-form input:focus { background: rgba(255,255,255,.25); }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: #0d1f35;
+      color: rgba(255,255,255,.75);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; margin: 16px 0 20px; color: rgba(255,255,255,.6); }
+    .footer-col h4 { color: #fff; font-weight: 600; font-size: .95rem; margin-bottom: 16px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .trust-badges { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.07);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .8rem;
+      color: rgba(255,255,255,.75);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .82rem;
+      color: rgba(255,255,255,.4);
+    }
+    .footer-bottom a { color: rgba(255,255,255,.5); text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: background .2s, color .2s;
+    }
+    .social-link:hover { background: var(--orange); color: #fff; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions { display: none; }
+      .hamburger { display: flex; }
+      .hero .container { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .hero h1 { font-size: 2.2rem; }
+      .gift-grid { grid-template-columns: 1fr 1fr; }
+      .programs .container { grid-template-columns: 1fr; }
+      .programs-visual { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .ways-grid { grid-template-columns: 1fr !important; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .donate-wrap { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter-inner { flex-direction: column; text-align: center; }
+      .newsletter-form { justify-content: center; }
+      .newsletter-form input { min-width: auto; width: 100%; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 20px; }
+    }
+    @media (max-width: 560px) {
+      .gift-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .amount-grid { grid-template-columns: repeat(2, 1fr); }
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .65s ease forwards; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .25s; }
+    .delay-3 { animation-delay: .4s; }
+    .delay-4 { animation-delay: .55s; }
+
+    /* ── PROGRAM DETAIL CARDS ───────────────────── */
+    .program-details { padding: 80px 0; background: var(--light); }
+    .prog-detail-card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+    .prog-detail-card:nth-child(even) { grid-template-columns: 1fr 300px; }
+    .prog-detail-card:nth-child(even) .prog-detail-visual { order: 2; }
+    .prog-detail-card:nth-child(even) .prog-detail-body  { order: 1; }
+    .prog-detail-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      padding: 40px;
+      min-height: 280px;
+    }
+    .prog-v1 { background: linear-gradient(135deg, #1B4F8A, #2a6db5); }
+    .prog-v2 { background: linear-gradient(135deg, #E8640C, #f5a623); }
+    .prog-v3 { background: linear-gradient(135deg, #0e7a68, #16a085); }
+    .prog-v4 { background: linear-gradient(135deg, #6b3fa0, #9b59b6); }
+    .prog-detail-body { padding: 40px 48px; }
+    .prog-detail-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .prog-detail-body .prog-tagline {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 16px;
+    }
+    .prog-detail-body p { color: var(--gray); line-height: 1.75; margin-bottom: 20px; font-size: .95rem; }
+    .prog-includes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0 24px;
+    }
+    .prog-include-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .88rem;
+      color: var(--text);
+      background: var(--light);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .prog-include-item .pi-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .prog-eligibility {
+      background: #e8f0fb;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      font-size: .88rem;
+      color: var(--blue-dark);
+      margin-bottom: 24px;
+    }
+    .prog-eligibility strong { display: block; margin-bottom: 4px; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+    .prog-detail-body .btn { font-size: .9rem; padding: 12px 28px; }
+
+    /* ── REQUEST HELP FORM ───────────────────────── */
+    .request-help { padding: 80px 0; background: var(--white); }
+    .request-help-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 50px;
+    }
+    .request-help-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .request-help-info p { color: var(--gray); font-size: .92rem; line-height: 1.75; margin-bottom: 24px; }
+    .who-list { display: flex; flex-direction: column; gap: 12px; }
+    .who-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--light);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .who-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .who-item h4 { font-size: .92rem; font-weight: 700; margin-bottom: 4px; }
+    .who-item p  { font-size: .82rem; color: var(--gray); margin: 0; }
+    .help-form-box {
+      background: var(--light);
+      border-radius: 24px;
+      padding: 44px;
+      border: 1px solid var(--border);
+    }
+    .help-form-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+    .help-form-sub   { font-size: .85rem; color: var(--gray); margin-bottom: 28px; }
+    .form-section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--blue);
+      margin: 20px 0 12px;
+    }
+    .hf-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: .9rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+      background: var(--white);
+      color: var(--text);
+    }
+    .hf-input:focus { border-color: var(--blue); }
+    .hf-input::placeholder { color: #b0b8c4; }
+    .hf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .program-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .prog-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .prog-check-label input[type="checkbox"] { accent-color: var(--blue); width: 16px; height: 16px; flex-shrink: 0; }
+    .prog-check-label:has(input:checked) { border-color: var(--blue); background: #e8f0fb; }
+    .help-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 8px;
+    }
+    .help-submit:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .privacy-note {
+      text-align: center;
+      font-size: .75rem;
+      color: var(--gray);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .prog-detail-card,
+      .prog-detail-card:nth-child(even) { grid-template-columns: 1fr; }
+      .prog-detail-card:nth-child(even) .prog-detail-visual { order: 0; }
+      .prog-detail-card:nth-child(even) .prog-detail-body  { order: 0; }
+      .prog-detail-visual { min-height: 180px; font-size: 4rem; }
+      .prog-detail-body { padding: 28px; }
+      .prog-includes { grid-template-columns: 1fr; }
+      .request-help-wrap { grid-template-columns: 1fr; }
+      .hf-row { grid-template-columns: 1fr; }
+      .program-checks { grid-template-columns: 1fr; }
+    }
+
+    /* ── MOBILE MENU ─────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu-inner {
+      position: absolute;
+      top: 0; right: 0;
+      width: 280px;
+      height: 100%;
+      background: #fff;
+      padding: 80px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu-inner a {
+      display: block;
+      padding: 12px 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: none; border: none;
+      font-size: 1.5rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── URGENT BANNER ────────────────────────────────────────── -->
+<div class="urgent-banner">
+  <strong>Right now, 18 foster children</strong> in our program are waiting for birthday celebrations — <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" style="color:#fff;font-weight:700;">Give $25 today ›</a>
+</div>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🤝</div>
+      <div class="nav-logo-text">Helping<br><span>Foster Kids</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#program-details">Our Programs</a></li>
+      <li><a href="#request-help" style="color:var(--orange);font-weight:600;">Get Help</a></li>
+      <li><a href="#ways">Get Involved</a></li>
+      <li><a href="#stories">Stories</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#volunteer-form" class="btn btn-outline" style="color:var(--blue);border-color:var(--border);font-size:.88rem;padding:9px 20px;">Volunteer</a>
+      <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange nav-donate">Donate Now</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ───────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMenu(event)">
+  <div class="mobile-menu-inner">
+    <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+    <a href="#about" onclick="toggleMenu()">About Us</a>
+    <a href="#program-details" onclick="toggleMenu()">Our Programs</a>
+    <a href="#request-help" onclick="toggleMenu()" style="color:var(--orange);font-weight:700;">Get Help →</a>
+    <a href="#ways" onclick="toggleMenu()">Get Involved</a>
+    <a href="#stories" onclick="toggleMenu()">Stories</a>
+    <a href="#donate" onclick="toggleMenu()" style="color:var(--blue);font-weight:700;border:none;margin-top:12px;">Donate Now →</a>
+  </div>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="container">
+    <div>
+      <div class="hero-eyebrow fade-up"><span class="dot"></span>501(c)(3) Nonprofit · EIN 92-1068283</div>
+      <h1 class="fade-up delay-1">Every child deserves a <em>family</em>, a home, and a <em>future.</em></h1>
+      <p class="hero-sub fade-up delay-2">Foster children face the world with fewer resources than most. Helping Foster Kids provides essential support, mentorship, and love so no child has to face it alone.</p>
+      <div class="hero-ctas fade-up delay-3">
+        <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange" style="font-size:1.05rem;padding:16px 36px;">Donate Today</a>
+        <a href="#programs" class="btn btn-outline">See Our Work</a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div>
+          <div class="hero-stat-num"><span>400</span>K+</div>
+          <div class="hero-stat-label">Kids in US Foster Care</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span>20</span>K+</div>
+          <div class="hero-stat-label">Age Out Every Year</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span>1</span> in <span>5</span></div>
+          <div class="hero-stat-label">Become Homeless at 18</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card fade-up delay-2">
+        <div class="hero-card-icon">🎂</div>
+        <h3>No More Forgotten Birthdays</h3>
+        <p>We make sure every foster child gets celebrated on their birthday — because every child deserves to feel special.</p>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card fade-up delay-3">
+          <div class="hero-card-icon">📚</div>
+          <h3>School Supplies</h3>
+          <p>Full backpacks for every child, every year.</p>
+        </div>
+        <div class="hero-card fade-up delay-4">
+          <div class="hero-card-icon">🏠</div>
+          <h3>Stability Support</h3>
+          <p>Resources for foster families in need.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ─────────────────────────────────────────────── -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-item"><span class="icon">✅</span> IRS-Recognized 501(c)(3) Nonprofit</div>
+    <div class="trust-item"><span class="icon">🔒</span> Tax-Deductible Donations</div>
+    <div class="trust-item"><span class="icon">💳</span> Secure Online Giving</div>
+    <div class="trust-item"><span class="icon">📊</span> 90% of Funds Go Directly to Kids</div>
+    <div class="trust-item"><span class="icon">📍</span> Locally Operated</div>
+  </div>
+</div>
+
+<!-- ── IMPACT STATS ───────────────────────────────────────────── -->
+<section class="impact-stats" id="about">
+  <div class="container text-center">
+    <div class="section-tag">Why We Exist</div>
+    <h2 class="section-title">The need is real — and it's urgent</h2>
+    <p class="section-sub">Helping Foster Kids is a newly founded nonprofit. We haven't yet tracked our own numbers — but the national data makes the mission crystal clear. These are the children we are here for.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👦</div>
+        <div class="stat-num" style="font-size:2rem;">400,000<span style="color:var(--orange);">+</span></div>
+        <div class="stat-label">Children in US Foster Care Right Now</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎂</div>
+        <div class="stat-num" style="font-size:2rem;">Many<span style="color:var(--orange);font-size:1.5rem;"> never</span></div>
+        <div class="stat-label">Foster Children Celebrate a Birthday</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌱</div>
+        <div class="stat-num" style="font-size:2rem;">20,000<span style="color:var(--orange);">+</span></div>
+        <div class="stat-label">Youth Age Out With No Family Each Year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-num" style="font-size:2rem;">1 in 5</div>
+        <div class="stat-label">Become Homeless Within a Year of Aging Out</div>
+      </div>
+    </div>
+    <div style="margin-top:36px;padding:24px 32px;background:var(--light);border-radius:16px;border-left:4px solid var(--orange);text-align:left;max-width:760px;margin-left:auto;margin-right:auto;">
+      <p style="font-size:.95rem;color:var(--text);line-height:1.75;"><strong>We are just getting started.</strong> Helping Foster Kids Inc. was founded to close these gaps — one child, one birthday, one backpack at a time. As we grow, we will share our own impact numbers here. <strong>Your donation today helps us build that story.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW YOUR GIFT HELPS ────────────────────────────────────── -->
+<section class="gift-section" id="gift">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">Your Impact</div>
+      <h2 class="section-title">See exactly what your gift does</h2>
+      <p class="section-sub">We believe in radical transparency. Here's where every dollar goes:</p>
+    </div>
+    <div class="gift-grid">
+      <div class="gift-card">
+        <div class="gift-icon">📖</div>
+        <div class="gift-amount">$10</div>
+        <div class="gift-tag">Most Popular</div>
+        <h3>Books & Learning</h3>
+        <p>Provides age-appropriate books and educational materials to spark a love of reading in one child.</p>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🎒</div>
+        <div class="gift-amount">$25</div>
+        <div class="gift-tag">School Ready</div>
+        <h3>Full School Kit</h3>
+        <p>Covers backpack, notebooks, pencils, crayons, scissors, and all supplies a child needs to start school confident.</p>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🎂</div>
+        <div class="gift-amount">$35</div>
+        <div class="gift-tag">Life-Changing</div>
+        <h3>Birthday Celebration</h3>
+        <p>Gives a foster child a full birthday experience — cake, decorations, gifts, and the feeling that someone cares.</p>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🧥</div>
+        <div class="gift-amount">$50</div>
+        <div class="gift-tag">Essentials</div>
+        <h3>Winter Care Package</h3>
+        <p>Warm coat, gloves, hat, and boots to protect a child through the winter months.</p>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🏥</div>
+        <div class="gift-amount">$75</div>
+        <div class="gift-tag">Wellbeing</div>
+        <h3>Health & Hygiene</h3>
+        <p>A month's worth of essential hygiene products, vitamins, and personal care items for a teenager in foster care.</p>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🌟</div>
+        <div class="gift-amount">$100</div>
+        <div class="gift-tag">Sponsor a Child</div>
+        <h3>Monthly Sponsorship</h3>
+        <p>Become a monthly sponsor and provide consistent, reliable support to one child throughout the entire year.</p>
+      </div>
+    </div>
+    <div class="gift-cta">
+      <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange" style="font-size:1.05rem;padding:16px 40px;">Choose Your Impact</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS OVERVIEW ──────────────────────────────────────── -->
+<section class="programs" id="programs">
+  <div class="container">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Programs built around children's real needs</h2>
+      <p class="section-sub" style="margin-bottom:0">From school supplies to birthday boxes, each program was designed by people who understand what foster children truly need. Scroll down to learn more about each one.</p>
+      <div class="programs-list">
+        <div class="program-item">
+          <div class="program-icon-wrap">🎒</div>
+          <div>
+            <h3>Back-to-School Drive</h3>
+            <p>Every August we pack and distribute backpacks filled with supplies so kids start the year ready to learn — not struggling.</p>
+          </div>
+        </div>
+        <div class="program-item">
+          <div class="program-icon-wrap">🎂</div>
+          <div>
+            <h3>Birthday Box Program</h3>
+            <p>No child should spend their birthday forgotten. We deliver personalized birthday boxes with cake, gifts, and a card signed by our volunteers.</p>
+          </div>
+        </div>
+        <div class="program-item">
+          <div class="program-icon-wrap">🏠</div>
+          <div>
+            <h3>Foster Family Support</h3>
+            <p>We provide resources, essentials, and emotional support to foster families so they can give children the stability they deserve.</p>
+          </div>
+        </div>
+        <div class="program-item">
+          <div class="program-icon-wrap">🌱</div>
+          <div>
+            <h3>Aging Out Assistance</h3>
+            <p>Teens who age out of foster care face the world alone. We help them with essentials, life-skills, and connections to support services.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:32px;">
+        <a href="#program-details" class="btn btn-blue">See Full Program Details ↓</a>
+      </div>
+    </div>
+    <div class="programs-visual">
+      <div class="prog-img-card prog-img-card-1">🎒</div>
+      <div class="prog-img-card prog-img-card-2">🎂</div>
+      <div class="prog-img-card prog-img-card-3">🤝</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAM DETAIL CARDS ───────────────────────────────────── -->
+<section class="program-details" id="program-details">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:56px;">
+      <div class="section-tag">Our Programs</div>
+      <h2 class="section-title">Everything we do, in detail</h2>
+      <p class="section-sub">Learn exactly what each program provides, who qualifies, and how to apply — because you deserve to know exactly how we can help.</p>
+    </div>
+
+    <!-- Back to School -->
+    <div class="prog-detail-card">
+      <div class="prog-detail-visual prog-v1">🎒</div>
+      <div class="prog-detail-body">
+        <div class="prog-tagline">Program 1 · Every August</div>
+        <h3>Back-to-School Drive</h3>
+        <p>Starting school without supplies isn't just inconvenient — it's embarrassing and discouraging for children who are already navigating so much. Every year in August, our volunteers pack fully loaded backpacks and deliver them directly to foster children in our program. We make sure every child walks into school on day one feeling prepared, confident, and cared for.</p>
+        <div class="form-section-label">What's Included in Every Backpack</div>
+        <div class="prog-includes">
+          <div class="prog-include-item"><span class="pi-icon">🎒</span> Age-appropriate backpack</div>
+          <div class="prog-include-item"><span class="pi-icon">📓</span> Notebooks &amp; composition books</div>
+          <div class="prog-include-item"><span class="pi-icon">✏️</span> Pencils, pens &amp; crayons</div>
+          <div class="prog-include-item"><span class="pi-icon">✂️</span> Scissors, glue &amp; ruler</div>
+          <div class="prog-include-item"><span class="pi-icon">📐</span> Folders &amp; binders</div>
+          <div class="prog-include-item"><span class="pi-icon">📖</span> Grade-level reading books</div>
+          <div class="prog-include-item"><span class="pi-icon">🖊️</span> Markers &amp; colored pencils</div>
+          <div class="prog-include-item"><span class="pi-icon">💡</span> Calculator (middle/high school)</div>
+        </div>
+        <div class="prog-eligibility">
+          <strong>Who Qualifies</strong>
+          Children ages 4–18 currently in licensed foster care. Registration opens every June. Backpacks are distributed free of charge — no proof of need required beyond current foster placement.
+        </div>
+        <a href="#request-help" class="btn btn-blue">Register for a Backpack →</a>
+      </div>
+    </div>
+
+    <!-- Birthday Box -->
+    <div class="prog-detail-card">
+      <div class="prog-detail-visual prog-v2">🎂</div>
+      <div class="prog-detail-body">
+        <div class="prog-tagline">Program 2 · Year-Round</div>
+        <h3>Birthday Box Program</h3>
+        <p>Research shows that children who feel celebrated on their birthday experience higher self-worth and emotional wellbeing. Yet too many foster children spend their birthdays without a single acknowledgment. Our Birthday Box Program ensures that doesn't happen. Each box is individually packed by volunteers who care — and delivered right to the child's home or placement.</p>
+        <div class="form-section-label">What's Inside Every Birthday Box</div>
+        <div class="prog-includes">
+          <div class="prog-include-item"><span class="pi-icon">🎂</span> Professional birthday cake</div>
+          <div class="prog-include-item"><span class="pi-icon">🎁</span> Age-appropriate wrapped gift</div>
+          <div class="prog-include-item"><span class="pi-icon">🎈</span> Balloons (up to 5)</div>
+          <div class="prog-include-item"><span class="pi-icon">✉️</span> Handwritten card from volunteers</div>
+          <div class="prog-include-item"><span class="pi-icon">🧸</span> Stuffed animal or toy (under 12)</div>
+          <div class="prog-include-item"><span class="pi-icon">🎮</span> Gift card (teens 13+)</div>
+          <div class="prog-include-item"><span class="pi-icon">📸</span> Polaroid camera &amp; film (special gift)</div>
+        </div>
+        <div class="prog-eligibility">
+          <strong>Who Qualifies</strong>
+          Any child ages 0–21 currently in foster care or in a foster-care-adjacent placement. Register at least 2 weeks before the child's birthday. Guardians, foster parents, caseworkers, and the youth themselves (16+) may register.
+        </div>
+        <a href="#request-help" class="btn btn-orange">Request a Birthday Box →</a>
+      </div>
+    </div>
+
+    <!-- Foster Family Support -->
+    <div class="prog-detail-card">
+      <div class="prog-detail-visual prog-v3">🏠</div>
+      <div class="prog-detail-body">
+        <div class="prog-tagline">Program 3 · Ongoing</div>
+        <h3>Foster Family Support</h3>
+        <p>Foster parents are the backbone of this system — and they are often stretched thin. They open their homes and hearts to children who have experienced trauma, and they deserve to be supported in return. Our Foster Family Support Program provides direct resources, emergency essentials, and a community of people who understand what they're going through.</p>
+        <div class="form-section-label">Support We Provide to Foster Families</div>
+        <div class="prog-includes">
+          <div class="prog-include-item"><span class="pi-icon">🛒</span> Emergency grocery &amp; supply kits</div>
+          <div class="prog-include-item"><span class="pi-icon">🧴</span> Hygiene &amp; personal care packages</div>
+          <div class="prog-include-item"><span class="pi-icon">🧸</span> Comfort items for newly placed children</div>
+          <div class="prog-include-item"><span class="pi-icon">👕</span> Clothing &amp; shoes (sizes vary)</div>
+          <div class="prog-include-item"><span class="pi-icon">🛏️</span> Bedding &amp; bedroom essentials</div>
+          <div class="prog-include-item"><span class="pi-icon">📞</span> Peer support referrals</div>
+          <div class="prog-include-item"><span class="pi-icon">📋</span> Navigation help for foster system</div>
+          <div class="prog-include-item"><span class="pi-icon">🤝</span> Connection to local services</div>
+        </div>
+        <div class="prog-eligibility">
+          <strong>Who Qualifies</strong>
+          Licensed foster parents, kinship caregivers, and pre-adoptive families currently caring for a foster child. Applications are reviewed on a rolling basis. Emergency requests are typically fulfilled within 72 hours.
+        </div>
+        <a href="#request-help" class="btn btn-green">Apply for Family Support →</a>
+      </div>
+    </div>
+
+    <!-- Aging Out -->
+    <div class="prog-detail-card">
+      <div class="prog-detail-visual prog-v4">🌱</div>
+      <div class="prog-detail-body">
+        <div class="prog-tagline">Program 4 · Ages 16–24</div>
+        <h3>Aging Out Assistance</h3>
+        <p>Every year, thousands of young people "age out" of foster care at 18 with no family, no safety net, and no roadmap. Statistics show that without support, many face homelessness, unemployment, and deep isolation within the first year. Our Aging Out Assistance program walks alongside these young people as they transition into adulthood — because 18 is too young to be truly alone.</p>
+        <div class="form-section-label">What We Provide for Transitioning Youth</div>
+        <div class="prog-includes">
+          <div class="prog-include-item"><span class="pi-icon">🏠</span> Housing resource navigation</div>
+          <div class="prog-include-item"><span class="pi-icon">💼</span> Job readiness &amp; resume help</div>
+          <div class="prog-include-item"><span class="pi-icon">🎓</span> College &amp; vocational school guidance</div>
+          <div class="prog-include-item"><span class="pi-icon">🛍️</span> Starter home essentials kit</div>
+          <div class="prog-include-item"><span class="pi-icon">🍽️</span> Food pantry access &amp; referrals</div>
+          <div class="prog-include-item"><span class="pi-icon">💳</span> Financial literacy workshops</div>
+          <div class="prog-include-item"><span class="pi-icon">🧠</span> Mental health support referrals</div>
+          <div class="prog-include-item"><span class="pi-icon">👥</span> Mentorship matching</div>
+        </div>
+        <div class="prog-eligibility">
+          <strong>Who Qualifies</strong>
+          Young adults ages 16–24 who are currently in foster care, within 2 years of aging out, or have already aged out of the foster care system. No documentation required to begin — just reach out. Youth can self-refer.
+        </div>
+        <a href="#request-help" class="btn btn-purple">Get Aging-Out Support →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── REQUEST HELP FORM ───────────────────────────────────────── -->
+<section class="request-help" id="request-help">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag" style="background:#fff3e0;color:var(--orange);">Request Help</div>
+      <h2 class="section-title">Apply for our programs</h2>
+      <p class="section-sub">If you are a foster child, foster parent, guardian, caseworker, or aging-out youth — we are here for you. Fill out the form below and our team will reach out within 48 hours.</p>
+    </div>
+    <div class="request-help-wrap">
+      <div class="request-help-info">
+        <h3>Who can apply?</h3>
+        <p>Anyone connected to a child in foster care can reach out on their behalf. You don't need to provide extensive documentation — we just need to understand how we can help.</p>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-icon">👦</div>
+            <div>
+              <h4>Foster Children (any age)</h4>
+              <p>Children currently placed in foster care can apply for birthday boxes, school supplies, clothing, and more.</p>
+            </div>
+          </div>
+          <div class="who-item">
+            <div class="who-icon">👨‍👩‍👧</div>
+            <div>
+              <h4>Foster Parents &amp; Guardians</h4>
+              <p>Licensed foster parents, kinship caregivers, and guardians can apply for family support resources and emergency essentials.</p>
+            </div>
+          </div>
+          <div class="who-item">
+            <div class="who-icon">🌱</div>
+            <div>
+              <h4>Aging-Out Youth (16–24)</h4>
+              <p>Young adults preparing to age out or who have recently aged out can self-refer for transitional support and mentorship.</p>
+            </div>
+          </div>
+          <div class="who-item">
+            <div class="who-icon">📋</div>
+            <div>
+              <h4>Caseworkers &amp; Social Workers</h4>
+              <p>Professionals working with foster children can refer families and youth directly to our programs.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:18px;background:var(--light);border-radius:14px;font-size:.85rem;color:var(--gray);">
+          🔒 <strong style="color:var(--text);">Your privacy is protected.</strong> All information shared is kept strictly confidential and used only to connect you with the right resources.
+        </div>
+      </div>
+
+      <div class="help-form-box">
+        <div class="help-form-title">Request Help for a Foster Child</div>
+        <div class="help-form-sub">All fields marked with * are required. We'll respond within 48 hours.</div>
+        <form id="helpRequestForm" onsubmit="handleHelpRequest(event)">
+        <input type="hidden" name="_subject" value="New Help Request — Helping Foster Kids" />
+        <input type="hidden" name="_replyto" value="info@helpingfosterkids.com" />
+
+        <div class="form-section-label">About You</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="hf-row">
+            <input class="hf-input" type="text" name="your_first_name" placeholder="Your first name *" required />
+            <input class="hf-input" type="text" name="your_last_name" placeholder="Your last name *" required />
+          </div>
+          <input class="hf-input" type="email" name="email" placeholder="Email address *" required />
+          <input class="hf-input" type="tel" name="phone" placeholder="Phone number *" required />
+          <select class="hf-input" name="relationship" required>
+            <option value="">Your relationship to the child *</option>
+            <option>Foster Parent</option>
+            <option>Kinship / Relative Caregiver</option>
+            <option>Guardian</option>
+            <option>Caseworker / Social Worker</option>
+            <option>I am the youth (self-referral)</option>
+            <option>Teacher / School Counselor</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-section-label">About the Child / Youth</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="hf-row">
+            <input class="hf-input" type="text" name="child_first_name" placeholder="Child's first name *" required />
+            <input class="hf-input" type="text" name="child_age" placeholder="Child's age *" required />
+          </div>
+          <input class="hf-input" type="text" name="child_dob" placeholder="Child's date of birth (for Birthday Box)" />
+          <select class="hf-input" name="child_gender">
+            <option value="">Child's gender (for gift selection)</option>
+            <option>Boy</option>
+            <option>Girl</option>
+            <option>Non-binary / Gender neutral</option>
+            <option>Prefer not to say</option>
+          </select>
+          <select class="hf-input" id="countySelect" onchange="toggleOutOfState(this)">
+            <option value="">County where child is located (NJ) *</option>
+            <optgroup label="New Jersey Counties">
+              <option>Atlantic County</option>
+              <option>Bergen County</option>
+              <option>Burlington County</option>
+              <option>Camden County</option>
+              <option>Cape May County</option>
+              <option>Cumberland County</option>
+              <option>Essex County</option>
+              <option>Gloucester County</option>
+              <option>Hudson County</option>
+              <option>Hunterdon County</option>
+              <option>Mercer County</option>
+              <option>Middlesex County</option>
+              <option>Monmouth County</option>
+              <option>Morris County</option>
+              <option>Ocean County</option>
+              <option>Passaic County</option>
+              <option>Salem County</option>
+              <option>Somerset County</option>
+              <option>Sussex County</option>
+              <option>Union County</option>
+              <option>Warren County</option>
+            </optgroup>
+            <optgroup label="─────────────────">
+              <option value="outside-nj">Outside of New Jersey</option>
+            </optgroup>
+          </select>
+          <div id="outsideNJField" style="display:none;">
+            <input class="hf-input" type="text" placeholder="Please enter your state and county / city *" />
+            <p style="font-size:.78rem;color:var(--orange);margin-top:6px;">⚠️ We are currently serving New Jersey only. We will keep your information and contact you as we expand to your area.</p>
+          </div>
+        </div>
+
+        <div class="form-section-label">Programs You're Interested In</div>
+        <div class="program-checks">
+          <label class="prog-check-label"><input type="checkbox" /> 🎒 Back-to-School Drive</label>
+          <label class="prog-check-label"><input type="checkbox" checked /> 🎂 Birthday Box</label>
+          <label class="prog-check-label"><input type="checkbox" /> 🏠 Foster Family Support</label>
+          <label class="prog-check-label"><input type="checkbox" /> 🌱 Aging Out Assistance</label>
+          <label class="prog-check-label"><input type="checkbox" /> 👕 Clothing &amp; Essentials</label>
+          <label class="prog-check-label"><input type="checkbox" /> 📚 Books &amp; Learning</label>
+        </div>
+
+        <div class="form-section-label" style="margin-top:20px;">Tell Us More (Optional)</div>
+        <textarea class="hf-input" name="additional_info" rows="4" placeholder="Is there anything specific we should know about the child's needs, interests, or situation? The more you share, the better we can help." style="resize:vertical;"></textarea>
+
+        <button type="submit" class="help-submit">
+          Submit My Request for Help →
+        </button>
+        <div class="privacy-note">🔒 Confidential · We respond within 48 hours · Free of charge</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+<section class="testimonials" id="stories">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">Stories</div>
+      <h2 class="section-title">Voices from our community</h2>
+      <p class="section-sub">Real words from the people whose lives are touched every day.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"My daughter had never celebrated her birthday before she came to us. Helping Foster Kids showed up with a box full of gifts and a cake. She cried. I cried. That moment changed everything."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Maria T.</div>
+            <div class="author-role">Foster Parent, 3 years</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"I aged out of foster care at 18 with nothing. This organization helped me get back-to-school items and connected me to resources. They treated me like I mattered — because I do."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">J</div>
+          <div>
+            <div class="author-name">James R.</div>
+            <div class="author-role">Former Foster Youth, age 20</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"Volunteering here is the most meaningful thing I do all year. We pack those backpacks knowing a specific child will open it. The smiles we hear about later — that's why I keep coming back."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">Sandra K.</div>
+            <div class="author-role">Volunteer, 2 years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WAYS TO HELP ───────────────────────────────────────────── -->
+<section class="ways" id="ways">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">Get Involved</div>
+      <h2 class="section-title">Four ways to make a difference today</h2>
+      <p class="section-sub">Whether you're here to give, serve, or receive — there's a place for you here.</p>
+    </div>
+    <div class="ways-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="way-card">
+        <div class="way-icon">💛</div>
+        <h3>Make a Donation</h3>
+        <p>Your financial gift directly funds birthday boxes, school supplies, and emergency support for foster children and families. 100% tax-deductible.</p>
+        <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange">Donate Now</a>
+      </div>
+      <div class="way-card">
+        <div class="way-icon">🙋</div>
+        <h3>Volunteer Your Time</h3>
+        <p>Join our team of 120+ volunteers. Pack backpacks, organize birthday drives, deliver boxes, or help with events. Every hour matters.</p>
+        <a href="#volunteer-form" class="btn btn-blue">Sign Up to Volunteer</a>
+      </div>
+      <div class="way-card">
+        <div class="way-icon">📦</div>
+        <h3>Donate Supplies</h3>
+        <p>We accept new school supplies, hygiene products, toys, books, and birthday items. Contact us to arrange a drop-off or drive a collection at your workplace.</p>
+        <a href="#contact" class="btn" style="background:#f5a623;color:#fff;">Donate Items</a>
+      </div>
+      <div class="way-card" style="border-top:4px solid var(--orange);">
+        <div class="way-icon">🆘</div>
+        <h3>Need Help?</h3>
+        <p>Are you a foster child, foster parent, guardian, or aging-out youth? Our programs are free. Fill out a short form and we'll reach out within 48 hours.</p>
+        <a href="#request-help" class="btn btn-orange">Apply for Help</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DONATE FORM ────────────────────────────────────────────── -->
+<section class="donate-section" id="donate">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">Donate</div>
+      <h2 class="section-title">Your gift changes a life — right now</h2>
+    </div>
+    <div class="donate-wrap" style="margin-top:50px;">
+      <div class="donate-info">
+        <h2>Why your donation matters</h2>
+        <p>Helping Foster Kids is a 100% volunteer-led organization. Every dollar donated goes directly to the children and families we serve — not to administrative overhead.</p>
+        <ul class="impact-list">
+          <li><span class="check">✓</span><span><strong>Tax deductible</strong> — We are a registered 501(c)(3) nonprofit. EIN: 92-1068283</span></li>
+          <li><span class="check">✓</span><span><strong>Secure & encrypted</strong> — Your payment information is always protected</span></li>
+          <li><span class="check">✓</span><span><strong>90% direct impact</strong> — The vast majority of funds go straight to children's programs</span></li>
+          <li><span class="check">✓</span><span><strong>Monthly options available</strong> — Set up a recurring gift and make a lasting difference all year</span></li>
+          <li><span class="check">✓</span><span><strong>Donation receipts provided</strong> — We'll email you a receipt for your records immediately</span></li>
+        </ul>
+      </div>
+      <div class="donate-form-box">
+        <div class="form-title">Make Your Gift</div>
+        <div class="freq-tabs">
+          <button class="freq-tab active" onclick="setFreq(this,'one-time')">Give Once</button>
+          <button class="freq-tab" onclick="setFreq(this,'monthly')">Give Monthly</button>
+        </div>
+        <div class="amount-grid" id="amountGrid">
+          <button class="amount-btn" onclick="selectAmount(this, 10)">
+            <div class="amt">$10</div>
+            <div class="label">Books</div>
+          </button>
+          <button class="amount-btn" onclick="selectAmount(this, 25)">
+            <div class="amt">$25</div>
+            <div class="label">School Kit</div>
+          </button>
+          <button class="amount-btn active" onclick="selectAmount(this, 35)">
+            <div class="amt">$35</div>
+            <div class="label">Birthday Box</div>
+          </button>
+          <button class="amount-btn" onclick="selectAmount(this, 50)">
+            <div class="amt">$50</div>
+            <div class="label">Winter Coat</div>
+          </button>
+          <button class="amount-btn" onclick="selectAmount(this, 75)">
+            <div class="amt">$75</div>
+            <div class="label">Health Kit</div>
+          </button>
+          <button class="amount-btn" onclick="selectAmount(this, 100)">
+            <div class="amt">$100</div>
+            <div class="label">Sponsor</div>
+          </button>
+        </div>
+        <div class="custom-amount">
+          <span>$</span>
+          <input type="number" id="customAmt" placeholder="Other amount" min="1" oninput="clearAmountBtns()" />
+        </div>
+        <div class="donor-fields">
+          <div class="field-row">
+            <div class="field"><input type="text" placeholder="First name" /></div>
+            <div class="field"><input type="text" placeholder="Last name" /></div>
+          </div>
+          <div class="field"><input type="email" placeholder="Email address" /></div>
+        </div>
+        <button class="donate-submit" id="donateBtn" onclick="handleDonate()">
+          Donate $35 →
+        </button>
+        <div class="secure-note">🔒 Secure donation · Tax receipt emailed to you</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VOLUNTEER FORM ─────────────────────────────────────────── -->
+<section style="padding:80px 0;background:var(--light);" id="volunteer-form">
+  <div class="container">
+    <div style="max-width:600px;margin:0 auto;text-align:center;">
+      <div class="section-tag">Volunteer</div>
+      <h2 class="section-title">Join our volunteer family</h2>
+      <p class="section-sub" style="margin:0 auto 36px;">We'd love to have you. Fill out the form below and we'll reach out within 48 hours about upcoming opportunities.</p>
+      <div style="background:white;border-radius:24px;padding:40px;border:1px solid var(--border);">
+        <form id="volunteerForm" onsubmit="handleVolunteer(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <input type="hidden" name="_subject" value="New Volunteer Signup — Helping Foster Kids" />
+          <input type="hidden" name="_replyto" value="info@helpingfosterkids.com" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <input type="text" name="first_name" placeholder="First name" required style="padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-family:Poppins,sans-serif;font-size:.9rem;outline:none;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'" />
+            <input type="text" name="last_name" placeholder="Last name" required style="padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-family:Poppins,sans-serif;font-size:.9rem;outline:none;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'" />
+          </div>
+          <input type="email" name="email" placeholder="Email address" required style="padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-family:Poppins,sans-serif;font-size:.9rem;outline:none;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'" />
+          <input type="tel" name="phone" placeholder="Phone number" style="padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-family:Poppins,sans-serif;font-size:.9rem;outline:none;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'" />
+          <select name="how_to_help" required style="padding:13px 16px;border:2px solid var(--border);border-radius:12px;font-family:Poppins,sans-serif;font-size:.9rem;outline:none;color:#555;background:white;appearance:auto;">
+            <option value="">How would you like to help?</option>
+            <option>Pack backpacks / birthday boxes</option>
+            <option>Deliver donations</option>
+            <option>Organize supply drives</option>
+            <option>Administrative support</option>
+            <option>Social media / marketing</option>
+            <option>Fundraising events</option>
+            <option>I'm open to anything!</option>
+          </select>
+          <button type="submit" style="padding:15px;background:var(--blue);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;font-family:Poppins,sans-serif;cursor:pointer;transition:background .2s;">
+            Sign Me Up to Volunteer →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ─────────────────────────────────────────────── -->
+<section class="newsletter" id="contact">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2>Stay connected to the mission</h2>
+        <p>Monthly impact updates, upcoming events, and ways to help — no spam, ever.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+        <input type="email" name="email" placeholder="Your email address" required />
+        <input type="hidden" name="_subject" value="New Newsletter Signup — Helping Foster Kids" />
+        <input type="hidden" name="_replyto" value="info@helpingfosterkids.com" />
+        <button type="submit" class="btn btn-orange">Subscribe Free</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">🤝</div>
+          <div class="nav-logo-text" style="color:#fff;">Helping<br><span>Foster Kids</span></div>
+        </a>
+        <p>We believe every child deserves love, stability, and a bright future — regardless of their circumstances. Join us in making that possible.</p>
+        <div class="trust-badges">
+          <div class="trust-badge">✅ IRS 501(c)(3) Approved Nonprofit</div>
+          <div class="trust-badge">🪪 EIN: 92-1068283</div>
+          <div class="trust-badge">💳 Donations Are Tax-Deductible</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#program-details">Our Programs</a></li>
+          <li><a href="#request-help">Get Help</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#volunteer-form">Volunteer</a></li>
+          <li><a href="#stories">Stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Programs</h4>
+        <ul class="footer-links">
+          <li><a href="#programs">Back-to-School Drive</a></li>
+          <li><a href="#programs">Birthday Box Program</a></li>
+          <li><a href="#programs">Foster Family Support</a></li>
+          <li><a href="#programs">Aging Out Assistance</a></li>
+          <li><a href="#ways">Donate Supplies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:info@helpingfosterkids.com">info@helpingfosterkids.com</a></li>
+          <li><a href="#contact">Send a Message</a></li>
+          <li><a href="#volunteer-form">Become a Volunteer</a></li>
+        </ul>
+        <div style="margin-top:20px;">
+          <h4 style="margin-bottom:12px;">Follow Us</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Facebook">f</a>
+            <a href="#" class="social-link" title="Instagram">in</a>
+            <a href="#" class="social-link" title="Twitter">𝕏</a>
+            <a href="#" class="social-link" title="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Helping Foster Kids Inc. · EIN 92-1068283 · All rights reserved.</span>
+      <div>
+        <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="#">Terms of Use</a> &nbsp;·&nbsp;
+        <a href="#">Financial Transparency</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────── -->
+<script>
+  // ── Mobile menu ──────────────────────────
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMenu(e) {
+    if (e.target === document.getElementById('mobileMenu')) toggleMenu();
+  }
+
+  // ── Counter animation ────────────────────
+  function animateCounter(el, target, duration, prefix) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start);
+    }, 16);
+  }
+
+
+  // ── Donation form logic ──────────────────
+  let selectedAmount = 35;
+  let isMonthly = false;
+
+  function selectAmount(btn, amt) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedAmount = amt;
+    document.getElementById('customAmt').value = '';
+    updateDonateBtn();
+  }
+
+  function clearAmountBtns() {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    selectedAmount = null;
+    updateDonateBtn();
+  }
+
+  function setFreq(btn, type) {
+    document.querySelectorAll('.freq-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    isMonthly = type === 'monthly';
+    updateDonateBtn();
+  }
+
+  function updateDonateBtn() {
+    const custom = document.getElementById('customAmt').value;
+    const amt = custom ? parseFloat(custom) : selectedAmount;
+    const label = isMonthly ? '/month' : '';
+    document.getElementById('donateBtn').textContent =
+      amt ? `Donate $${amt}${label} →` : 'Donate →';
+  }
+
+  document.getElementById('customAmt').addEventListener('input', updateDonateBtn);
+
+  function handleDonate() {
+    const custom = document.getElementById('customAmt').value;
+    const amt = custom ? parseFloat(custom) : selectedAmount;
+    if (!amt || amt < 1) { alert('Please select or enter a donation amount.'); return; }
+    window.open('https://www.paypal.com/us/fundraiser/charity/5120771', '_blank');
+  }
+
+  function toggleOutOfState(sel) {
+    const field = document.getElementById('outsideNJField');
+    field.style.display = sel.value === 'outside-nj' ? 'block' : 'none';
+  }
+
+  async function handleHelpRequest(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formspree.io/f/xrerpjgv', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        btn.textContent = '✓ Request Received! We\'ll contact you within 48 hours.';
+        btn.style.background = '#2e7d32';
+        form.reset();
+      } else {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+    }
+  }
+
+  async function handleVolunteer(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formspree.io/f/mojyerqn', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        btn.textContent = '✓ You\'re signed up! We\'ll be in touch soon.';
+        btn.style.background = '#2e7d32';
+        form.reset();
+      } else {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+    }
+  }
+
+  async function handleNewsletter(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Subscribing...';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formspree.io/f/xqewpnke', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        btn.textContent = '✓ Subscribed! Thank you.';
+        btn.style.background = '#2e7d32';
+        form.reset();
+      } else {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+    }
+  }
+
+  // ── Smooth nav active state ──────────────
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--blue)' : '';
+    });
+  });
+</script>
+</body>
+</html>
