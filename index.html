@@ -3,8 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Helping Foster Kids | Giving Every Child a Chance</title>
-  <meta name="description" content="Helping Foster Kids is a 501(c)(3) nonprofit dedicated to supporting foster children with the resources, love, and stability they deserve." />
+  <title>Helping Foster Kids | New Jersey Foster Care Nonprofit</title>
+  <meta name="description" content="Helping Foster Kids is a 501(c)(3) nonprofit in New Jersey providing birthday boxes, school supplies, family support, and aging-out assistance to foster children. Free services. Apply today." />
+  <meta name="keywords" content="foster kids New Jersey, foster care nonprofit NJ, help foster children, birthday box foster care, back to school foster kids, foster family support NJ, aging out foster care, donate foster children NJ, volunteer foster care New Jersey" />
+  <meta name="author" content="Helping Foster Kids Inc." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="659-jD23LCYf1_Q913gOyU7qYv0ErV-LjbcXE_Dg33w" />
+  <meta name="google-site-verification" content="rnXPKKUfdqdRn3ZU4HO6EUm6agrIFbSNwQwVGdyxdKY" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="canonical" href="https://www.helpingfosterkids.org/" />
+
+  <!-- Open Graph (Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpingfosterkids.org/" />
+  <meta property="og:title" content="Helping Foster Kids | New Jersey Foster Care Nonprofit" />
+  <meta property="og:description" content="We provide birthday boxes, school supplies, family support, and aging-out assistance to foster children in New Jersey. 501(c)(3) nonprofit. Free services — apply today." />
+  <meta property="og:site_name" content="Helping Foster Kids" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Helping Foster Kids | NJ Foster Care Nonprofit" />
+  <meta name="twitter:description" content="Birthday boxes, school supplies, family support & aging-out assistance for foster children in New Jersey. Free. Apply today." />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NonprofitOrganization",
+    "name": "Helping Foster Kids Inc.",
+    "url": "https://www.helpingfosterkids.org",
+    "email": "info@helpingfosterkids.com",
+    "description": "Helping Foster Kids is a 501(c)(3) nonprofit dedicated to supporting foster children in New Jersey with birthday boxes, school supplies, family support, and aging-out assistance.",
+    "areaServed": {
+      "@type": "State",
+      "name": "New Jersey"
+    },
+    "taxID": "92-1068283",
+    "nonprofitStatus": "Nonprofit501c3",
+    "foundingDate": "2022",
+    "knowsAbout": ["Foster Care", "Child Welfare", "Youth Services", "Birthday Box Program", "Back to School Drive"],
+    "sameAs": [
+      "https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
@@ -939,6 +982,141 @@
       .program-checks { grid-template-columns: 1fr; }
     }
 
+    /* ── DONATION PROGRESS BAR ───────────────────── */
+    .goal-bar-wrap {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 36px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      border: 1px solid #e2e8f0;
+    }
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .goal-raised {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1B4F8A;
+      line-height: 1;
+    }
+    .goal-raised span { font-size: 1rem; font-weight: 500; color: #6b7280; margin-left: 6px; }
+    .goal-target { font-size: .9rem; color: #6b7280; text-align: right; }
+    .goal-target strong { color: #1a202c; }
+    .goal-track {
+      background: #e2e8f0;
+      border-radius: 99px;
+      height: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .goal-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #1B4F8A, #E8640C);
+      width: 0%;
+      transition: width 1.6s cubic-bezier(.4,0,.2,1);
+    }
+    .goal-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      color: #6b7280;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .goal-footer .donors { color: #1B4F8A; font-weight: 600; }
+    .goal-footer .days { color: #E8640C; font-weight: 600; }
+
+    /* ── SPONSORS BANNER ─────────────────────────── */
+    .sponsors-track-wrap {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+    .sponsors-track-wrap::before,
+    .sponsors-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .sponsors-track-wrap::before { left: 0; background: linear-gradient(to right, #1B4F8A, transparent); }
+    .sponsors-track-wrap::after  { right: 0; background: linear-gradient(to left,  #1B4F8A, transparent); }
+    .sponsors-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scroll-sponsors 18s linear infinite;
+    }
+    .sponsors-track:hover { animation-play-state: paused; }
+    @keyframes scroll-sponsors {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .sponsor-card {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 18px 28px;
+      min-width: 200px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      flex-shrink: 0;
+    }
+    .sponsor-placeholder {
+      background: rgba(245,166,35,.08);
+      border-color: rgba(245,166,35,.3);
+      cursor: pointer;
+    }
+    .sponsor-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .sponsor-name { font-weight: 700; color: #fff; font-size: .95rem; }
+    .sponsor-loc  { font-size: .75rem; color: #c8d9f0; margin-top: 3px; }
+    .sponsor-placeholder .sponsor-name { color: #f5a623; }
+    .sponsor-placeholder .sponsor-loc  { color: #f5d08a; }
+
+    /* ── POLICY MODALS ───────────────────────────── */
+    .policy-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 40px 20px;
+    }
+    .policy-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+    .policy-modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 760px;
+      width: 100%;
+      padding: 48px;
+      position: relative;
+      margin: auto;
+    }
+    .policy-modal h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 6px; color: var(--text); }
+    .policy-modal .policy-date { font-size: .82rem; color: var(--gray); margin-bottom: 28px; }
+    .policy-modal h3 { font-size: 1rem; font-weight: 700; margin: 24px 0 8px; color: var(--blue); }
+    .policy-modal p  { font-size: .92rem; color: #444; line-height: 1.8; margin-bottom: 12px; }
+    .policy-modal ul { padding-left: 20px; margin-bottom: 12px; }
+    .policy-modal ul li { font-size: .92rem; color: #444; line-height: 1.8; }
+    .policy-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none; border: none;
+      font-size: 1.6rem; cursor: pointer;
+      color: var(--gray);
+    }
+    .policy-close:hover { color: var(--text); }
+
     /* ── MOBILE MENU ─────────────────────────────── */
     .mobile-menu {
       display: none;
@@ -980,7 +1158,7 @@
 
 <!-- ── URGENT BANNER ────────────────────────────────────────── -->
 <div class="urgent-banner">
-  <strong>Right now, 18 foster children</strong> in our program are waiting for birthday celebrations — <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" style="color:#fff;font-weight:700;">Give $25 today ›</a>
+  <strong>Right now, 18 foster children</strong> in our program are waiting for birthday celebrations — <a href="https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00" target="_blank" style="color:#fff;font-weight:700;">Give $25 today ›</a>
 </div>
 
 <!-- ── NAV ──────────────────────────────────────────────────── -->
@@ -999,7 +1177,7 @@
     </ul>
     <div class="nav-actions">
       <a href="#volunteer-form" class="btn btn-outline" style="color:var(--blue);border-color:var(--border);font-size:.88rem;padding:9px 20px;">Volunteer</a>
-      <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange nav-donate">Donate Now</a>
+      <a href="https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00" target="_blank" class="btn btn-orange nav-donate">Donate Now</a>
     </div>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -1030,7 +1208,7 @@
       <h1 class="fade-up delay-1">Every child deserves a <em>family</em>, a home, and a <em>future.</em></h1>
       <p class="hero-sub fade-up delay-2">Foster children face the world with fewer resources than most. Helping Foster Kids provides essential support, mentorship, and love so no child has to face it alone.</p>
       <div class="hero-ctas fade-up delay-3">
-        <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange" style="font-size:1.05rem;padding:16px 36px;">Donate Today</a>
+        <a href="https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00" target="_blank" class="btn btn-orange" style="font-size:1.05rem;padding:16px 36px;">Donate Today</a>
         <a href="#programs" class="btn btn-outline">See Our Work</a>
       </div>
       <div class="hero-stats fade-up delay-4">
@@ -1086,6 +1264,10 @@
   <div class="container text-center">
     <div class="section-tag">Why We Exist</div>
     <h2 class="section-title">The need is real — and it's urgent</h2>
+    <div style="background:#fff; border-left:5px solid var(--orange); border-radius:0 16px 16px 0; padding:24px 32px; max-width:720px; margin:0 auto 36px; text-align:left; box-shadow:0 2px 12px rgba(0,0,0,.07);">
+      <div style="font-size:.72rem; font-weight:700; color:var(--orange); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px;">Our Mission</div>
+      <p style="font-size:1.05rem; color:#1a202c; font-style:italic; line-height:1.75; margin:0;">"Our mission is to uplift children in foster care and the families who care for them by delivering practical support, joyful moments, and community connection — because every child deserves a childhood worth remembering."</p>
+    </div>
     <p class="section-sub">Helping Foster Kids is a newly founded nonprofit. We haven't yet tracked our own numbers — but the national data makes the mission crystal clear. These are the children we are here for.</p>
     <div class="stats-grid">
       <div class="stat-card">
@@ -1168,7 +1350,7 @@
       </div>
     </div>
     <div class="gift-cta">
-      <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange" style="font-size:1.05rem;padding:16px 40px;">Choose Your Impact</a>
+      <a href="https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00" target="_blank" class="btn btn-orange" style="font-size:1.05rem;padding:16px 40px;">Choose Your Impact</a>
     </div>
   </div>
 </section>
@@ -1542,7 +1724,7 @@
         <div class="way-icon">💛</div>
         <h3>Make a Donation</h3>
         <p>Your financial gift directly funds birthday boxes, school supplies, and emergency support for foster children and families. 100% tax-deductible.</p>
-        <a href="https://www.paypal.com/us/fundraiser/charity/5120771" target="_blank" class="btn btn-orange">Donate Now</a>
+        <a href="https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00" target="_blank" class="btn btn-orange">Donate Now</a>
       </div>
       <div class="way-card">
         <div class="way-icon">🙋</div>
@@ -1573,6 +1755,24 @@
       <div class="section-tag">Donate</div>
       <h2 class="section-title">Your gift changes a life — right now</h2>
     </div>
+    <!-- DONATION GOAL PROGRESS BAR -->
+    <div class="goal-bar-wrap" style="max-width:780px; margin:32px auto 0;">
+      <div class="goal-header">
+        <div>
+          <div style="font-size:.72rem; font-weight:700; color:var(--orange); letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px;">🎯 Spring Fundraising Goal</div>
+          <div class="goal-raised" id="goalRaised">$0 <span>raised so far</span></div>
+        </div>
+        <div class="goal-target">Goal: <strong>$5,000</strong></div>
+      </div>
+      <div class="goal-track">
+        <div class="goal-fill" id="goalFill"></div>
+      </div>
+      <div class="goal-footer">
+        <span class="donors">❤️ Be the first to donate!</span>
+        <span class="days">⏳ Every dollar goes directly to a child</span>
+      </div>
+    </div>
+
     <div class="donate-wrap" style="margin-top:50px;">
       <div class="donate-info">
         <h2>Why your donation matters</h2>
@@ -1631,6 +1831,9 @@
         <button class="donate-submit" id="donateBtn" onclick="handleDonate()">
           Donate $35 →
         </button>
+        <div id="monthlyNote" style="display:none;margin-top:10px;padding:12px 16px;background:#fff3e0;border-radius:12px;font-size:.82rem;color:#b85c00;line-height:1.6;">
+          💡 <strong>For monthly giving:</strong> On the next page, you can set up a recurring donation through our secure Stripe checkout.
+        </div>
         <div class="secure-note">🔒 Secure donation · Tax receipt emailed to you</div>
       </div>
     </div>
@@ -1691,6 +1894,52 @@
   </div>
 </section>
 
+<!-- ── SPONSORS BANNER ────────────────────────────────────────── -->
+<section id="sponsors" style="background:#1B4F8A; padding:36px 0 28px;">
+  <div class="container" style="text-align:center; margin-bottom:18px;">
+    <p style="color:#f5a623; font-weight:700; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px;">Our Generous Supporters</p>
+    <p style="color:#c8d9f0; font-size:.85rem; margin:0;">Thank you to the companies and organizations that help make our mission possible.</p>
+  </div>
+
+  <div class="sponsors-track-wrap">
+    <div class="sponsors-track">
+      <!-- Donor cards — duplicate the set for seamless loop -->
+      <div class="sponsor-card">
+        <div class="sponsor-icon">🏥</div>
+        <div class="sponsor-name">Doctors Place</div>
+        <div class="sponsor-loc">Hackensack, NJ</div>
+      </div>
+      <div class="sponsor-card">
+        <div class="sponsor-icon">💙</div>
+        <div class="sponsor-name">PayPal Giving Fund</div>
+        <div class="sponsor-loc">Donation Processing Partner</div>
+      </div>
+      <!-- Add more sponsors here as you grow -->
+      <div class="sponsor-card sponsor-placeholder">
+        <div class="sponsor-icon">⭐</div>
+        <div class="sponsor-name">Your Company</div>
+        <div class="sponsor-loc">Become a Sponsor</div>
+      </div>
+      <!-- Duplicated for seamless scroll -->
+      <div class="sponsor-card">
+        <div class="sponsor-icon">🏥</div>
+        <div class="sponsor-name">Doctors Place</div>
+        <div class="sponsor-loc">Hackensack, NJ</div>
+      </div>
+      <div class="sponsor-card">
+        <div class="sponsor-icon">💙</div>
+        <div class="sponsor-name">PayPal Giving Fund</div>
+        <div class="sponsor-loc">Donation Processing Partner</div>
+      </div>
+      <div class="sponsor-card sponsor-placeholder">
+        <div class="sponsor-icon">⭐</div>
+        <div class="sponsor-name">Your Company</div>
+        <div class="sponsor-loc">Become a Sponsor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── FOOTER ─────────────────────────────────────────────────── -->
 <footer>
   <div class="container">
@@ -1731,6 +1980,7 @@
       <div class="footer-col">
         <h4>Contact Us</h4>
         <ul class="footer-links">
+          <li><a href="tel:+12015286319">📞 (201) 528-6319</a></li>
           <li><a href="mailto:info@helpingfosterkids.com">info@helpingfosterkids.com</a></li>
           <li><a href="#contact">Send a Message</a></li>
           <li><a href="#volunteer-form">Become a Volunteer</a></li>
@@ -1738,7 +1988,7 @@
         <div style="margin-top:20px;">
           <h4 style="margin-bottom:12px;">Follow Us</h4>
           <div class="social-links">
-            <a href="#" class="social-link" title="Facebook">f</a>
+            <a href="https://www.facebook.com/profile.php?id=100087005439991" class="social-link" title="Facebook" target="_blank" rel="noopener">f</a>
             <a href="#" class="social-link" title="Instagram">in</a>
             <a href="#" class="social-link" title="Twitter">𝕏</a>
             <a href="#" class="social-link" title="YouTube">▶</a>
@@ -1749,13 +1999,126 @@
     <div class="footer-bottom">
       <span>© 2024 Helping Foster Kids Inc. · EIN 92-1068283 · All rights reserved.</span>
       <div>
-        <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
-        <a href="#">Terms of Use</a> &nbsp;·&nbsp;
-        <a href="#">Financial Transparency</a>
+        <a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="terms-of-use.html">Terms of Use</a> &nbsp;·&nbsp;
+        <a href="financial-transparency.html">Financial Transparency</a>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- ── PRIVACY POLICY MODAL ──────────────────────────────────── -->
+<div class="policy-overlay" id="policyPrivacy">
+  <div class="policy-modal">
+    <button class="policy-close" onclick="closePolicy('privacy')">✕</button>
+    <h2>Privacy Policy</h2>
+    <p class="policy-date">Effective Date: April 18, 2026 · Helping Foster Kids Inc. · EIN: 92-1068283</p>
+    <p>Helping Foster Kids Inc. ("we," "our," or "us") is committed to protecting the privacy of the children, families, volunteers, and donors we serve. This Privacy Policy explains how we collect, use, and safeguard your information.</p>
+
+    <h3>1. Information We Collect</h3>
+    <p>We collect information you voluntarily provide when you:</p>
+    <ul>
+      <li>Submit a request for help (name, contact info, child information)</li>
+      <li>Sign up to volunteer (name, email, phone number)</li>
+      <li>Subscribe to our newsletter (email address)</li>
+      <li>Make a donation through Stripe (processed securely by Stripe — we do not store payment data)</li>
+    </ul>
+
+    <h3>2. How We Use Your Information</h3>
+    <ul>
+      <li>To fulfill program requests and connect families with services</li>
+      <li>To communicate with volunteers about upcoming opportunities</li>
+      <li>To send newsletters and impact updates (only with your consent)</li>
+      <li>To improve our programs and services</li>
+    </ul>
+
+    <h3>3. Children's Privacy</h3>
+    <p>We take the privacy of the children in our programs extremely seriously. Information about minors is collected only to facilitate program delivery and is never shared publicly. All child data is kept strictly confidential and accessible only to authorized staff.</p>
+
+    <h3>4. Information Sharing</h3>
+    <p>We do not sell, rent, or trade your personal information to any third party. We may share information with trusted service providers (such as Formspree for form processing) solely to operate our programs. These providers are bound by confidentiality obligations.</p>
+
+    <h3>5. Data Security</h3>
+    <p>We use industry-standard security measures to protect your information. All form submissions are encrypted in transit. We retain data only as long as necessary to fulfill the purpose for which it was collected.</p>
+
+    <h3>6. Your Rights</h3>
+    <p>You may request to access, correct, or delete your personal information at any time by contacting us at <a href="mailto:info@helpingfosterkids.com" style="color:var(--blue);">info@helpingfosterkids.com</a> or calling <a href="tel:+12015286319" style="color:var(--blue);">(201) 528-6319</a>.</p>
+
+    <h3>7. Contact Us</h3>
+    <p>If you have questions about this policy, please contact us at <a href="mailto:info@helpingfosterkids.com" style="color:var(--blue);">info@helpingfosterkids.com</a>.</p>
+  </div>
+</div>
+
+<!-- ── TERMS OF USE MODAL ─────────────────────────────────────── -->
+<div class="policy-overlay" id="policyTerms">
+  <div class="policy-modal">
+    <button class="policy-close" onclick="closePolicy('terms')">✕</button>
+    <h2>Terms of Use</h2>
+    <p class="policy-date">Effective Date: April 18, 2026 · Helping Foster Kids Inc. · EIN: 92-1068283</p>
+    <p>By accessing or using the Helping Foster Kids website (helpingfosterkids.org), you agree to the following terms. Please read them carefully.</p>
+
+    <h3>1. Use of This Website</h3>
+    <p>This website is provided for informational purposes and to facilitate access to our nonprofit programs. You agree to use this site only for lawful purposes and in a manner that does not infringe the rights of others.</p>
+
+    <h3>2. Program Eligibility</h3>
+    <p>Our programs are available to foster children, foster parents, kinship caregivers, and aging-out youth in New Jersey. Submitting a help request does not guarantee service — all requests are reviewed by our team. We reserve the right to prioritize based on need and available resources.</p>
+
+    <h3>3. Donations</h3>
+    <p>All donations made through this website are processed securely by Stripe. Donations are tax-deductible to the extent permitted by law. Helping Foster Kids Inc. is a registered 501(c)(3) organization (EIN: 92-1068283). We do not issue refunds on completed donations except in cases of duplicate or erroneous transactions.</p>
+
+    <h3>4. Volunteer Participation</h3>
+    <p>Volunteers agree to follow our code of conduct and policies. We reserve the right to decline or remove any volunteer from our programs. All volunteers working directly with children may be subject to background checks.</p>
+
+    <h3>5. Intellectual Property</h3>
+    <p>All content on this website including text, graphics, and branding is the property of Helping Foster Kids Inc. You may not reproduce or distribute any content without written permission.</p>
+
+    <h3>6. Limitation of Liability</h3>
+    <p>Helping Foster Kids Inc. is not liable for any indirect or consequential damages arising from use of this website or our programs. We make no warranties regarding the accuracy or completeness of information on this site.</p>
+
+    <h3>7. Changes to Terms</h3>
+    <p>We reserve the right to update these terms at any time. Continued use of the website constitutes acceptance of updated terms.</p>
+
+    <h3>8. Contact</h3>
+    <p>Questions about these terms? Contact us at <a href="mailto:info@helpingfosterkids.com" style="color:var(--blue);">info@helpingfosterkids.com</a> or <a href="tel:+12015286319" style="color:var(--blue);">(201) 528-6319</a>.</p>
+  </div>
+</div>
+
+<!-- ── FINANCIAL TRANSPARENCY MODAL ──────────────────────────── -->
+<div class="policy-overlay" id="policyFinancial">
+  <div class="policy-modal">
+    <button class="policy-close" onclick="closePolicy('financial')">✕</button>
+    <h2>Financial Transparency</h2>
+    <p class="policy-date">Helping Foster Kids Inc. · EIN: 92-1068283 · 501(c)(3) Nonprofit</p>
+    <p>Helping Foster Kids Inc. is committed to full financial transparency. We believe our donors, volunteers, and the families we serve deserve to know exactly how resources are used.</p>
+
+    <h3>Our Commitment</h3>
+    <p>As a newly founded nonprofit (incorporated 2022), we are in our early stages of building our programs and donor base. We are committed to responsible stewardship of every dollar entrusted to us.</p>
+
+    <h3>How Donations Are Used</h3>
+    <ul>
+      <li><strong>90% — Direct Program Services:</strong> Birthday boxes, school supplies, family support packages, aging-out assistance kits, and program delivery costs</li>
+      <li><strong>7% — Operations:</strong> Website, communications, and administrative costs necessary to run programs</li>
+      <li><strong>3% — Fundraising:</strong> Outreach and donor communication</li>
+    </ul>
+
+    <h3>Tax Status</h3>
+    <p>Helping Foster Kids Inc. is recognized by the IRS as a tax-exempt organization under Section 501(c)(3) of the Internal Revenue Code. All donations are tax-deductible to the fullest extent permitted by law.</p>
+    <ul>
+      <li><strong>EIN:</strong> 92-1068283</li>
+      <li><strong>Incorporated:</strong> 2022</li>
+      <li><strong>State:</strong> New Jersey</li>
+    </ul>
+
+    <h3>Annual Reporting</h3>
+    <p>As required by the IRS, Helping Foster Kids Inc. files an annual Form 990 information return. Once available, our 990 filings will be published here for public review.</p>
+
+    <h3>Donation Processing</h3>
+    <p>All online donations are processed securely through Stripe, a trusted global payment platform. Funds are deposited directly to Helping Foster Kids Inc. — 100% of your donation goes to the children we serve.</p>
+
+    <h3>Questions</h3>
+    <p>For financial inquiries contact us at <a href="mailto:info@helpingfosterkids.com" style="color:var(--blue);">info@helpingfosterkids.com</a> or <a href="tel:+12015286319" style="color:var(--blue);">(201) 528-6319</a>.</p>
+  </div>
+</div>
 
 <!-- ── SCRIPTS ────────────────────────────────────────────────── -->
 <script>
@@ -1802,6 +2165,7 @@
     document.querySelectorAll('.freq-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     isMonthly = type === 'monthly';
+    document.getElementById('monthlyNote').style.display = isMonthly ? 'block' : 'none';
     updateDonateBtn();
   }
 
@@ -1815,12 +2179,60 @@
 
   document.getElementById('customAmt').addEventListener('input', updateDonateBtn);
 
+  // ── DONATION PROGRESS BAR ──────────────────────────
+  (function() {
+    const raised = 0;        // ← Update this number as donations come in
+    const goal   = 5000;
+    const pct    = Math.min((raised / goal) * 100, 100);
+    const fill   = document.getElementById('goalFill');
+    const label  = document.getElementById('goalRaised');
+    if (!fill || !label) return;
+    // Animate fill on scroll into view
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          setTimeout(function() { fill.style.width = pct + '%'; }, 200);
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(fill);
+    // Update raised label
+    if (raised > 0) {
+      label.innerHTML = '$' + raised.toLocaleString() + ' <span>raised so far</span>';
+    }
+  })();
+
   function handleDonate() {
     const custom = document.getElementById('customAmt').value;
     const amt = custom ? parseFloat(custom) : selectedAmount;
     if (!amt || amt < 1) { alert('Please select or enter a donation amount.'); return; }
-    window.open('https://www.paypal.com/us/fundraiser/charity/5120771', '_blank');
+    if (isMonthly) {
+      window.open('https://buy.stripe.com/cNi14o5C79j0ecO2Vsg7e01', '_blank');
+    } else {
+      window.open('https://buy.stripe.com/28E8wQd4zeDkecOeEag7e00', '_blank');
+    }
   }
+
+  function openPolicy(type) {
+    const map = { privacy: 'policyPrivacy', terms: 'policyTerms', financial: 'policyFinancial' };
+    document.getElementById(map[type]).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePolicy(type) {
+    const map = { privacy: 'policyPrivacy', terms: 'policyTerms', financial: 'policyFinancial' };
+    document.getElementById(map[type]).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close modal on overlay click
+  document.querySelectorAll('.policy-overlay').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
 
   function toggleOutOfState(sel) {
     const field = document.getElementById('outsideNJField');
